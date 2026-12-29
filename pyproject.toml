@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tcc-rag-text2sql"
 version = "0.1.0"
-description = "Recuperação de demonstrações orientada à estrutura para Text-to-SQL em português brasileiro"
+description = "RAG framework for Text-to-SQL with example retrieval, in Brazilian Portuguese and English"
 # Sem teto superior de propósito: o Colab e o Kaggle atualizam a versão do
 # Python sem aviso, e um teto aqui bloqueia a instalação no ambiente em que o
 # experimento precisa rodar. O código é Python puro e não depende de nada

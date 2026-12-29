@@ -13,4 +13,4 @@ dc71e31bbea22999d9e36cd6fec8c758a25c6e283940734e5e73a5277fb0e431  ./artifacts/ru
 c7ffcd1280ea1ea0d3b707dd5615e626ac43ade831206066f340e6a2ca4090cf  ./artifacts/runs-v2/confirmatorio-val-a99f7394fedc945b-c2432bd2.jsonl
 d396bae47c91d9a5334228da2bba13fca9908efe2d7e3787a2b264d2f048a1a9  ./artifacts/summary.json
 fbe8db9c9651ea1ea5fb08f65c1cda54caf451cc8744afe070545c803b0a5dac  ./artifacts/summary_selection.json
-0b42596055dbe1696c7eff1f4f7ad92fd5f2e6229da666ce880c9197b586e853  ./README.md
+2f07c3a7e0a59633659e3c83194c3421399d68bec4480c4fe03ebf07a6db5f86  ./README.md

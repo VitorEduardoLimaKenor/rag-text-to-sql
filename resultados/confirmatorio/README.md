@@ -1,33 +1,46 @@
-# Resultados da rodada confirmatória (14–15/11/2026)
+# Records of the final experiment (November 14–15, 2026)
 
-Registros que sustentam os Capítulos 5 e 6 da monografia. Código da geração:
-revisão `ff4abc8`; configuração `configs/confirmatorio.yaml` (`config_hash`
-`a99f7394fedc945b`); partição `948225fbfa08dab4`.
+These files hold every answer of the final experiment and support Chapters 5 and 6 of the thesis.
 
-| Arquivo | Conteúdo |
+| File | Content |
 |---|---|
-| `artifacts/manifest.json` | Perguntas do recorte (PT-BR e EN), consulta de referência, família e partição de cada uma |
-| `artifacts/estratos_literais.json` | Estrato de literal traduzido de cada pergunta |
-| `artifacts/leakage_report.json` | Auditoria de vazamento entre as partições |
-| `artifacts/congelamento.json` | Registro de congelamento, gravado antes da abertura do teste |
-| `artifacts/runs-v2/*-val-*.jsonl` | Registros por pergunta da validação (275 × 5 condições × 2 idiomas) |
-| `artifacts/runs-v2/*-test-*.jsonl` | Registros por pergunta do teste (471 × 5 condições × 2 idiomas) |
-| `artifacts/custo/` | Passagem de latência com uma pergunta por vez (500 medições) |
-| `artifacts/cache/rascunhos-v2.jsonl` | Consultas preliminares da condição C4 |
-| `artifacts/analise/analise-val-*.json` | Análise da validação |
-| `analise-test-a99f7394fedc945b.json` | Análise do teste, de onde saem as tabelas e figuras do Capítulo 5 |
-| `SHA256SUMS.txt` | Somas de verificação |
+| `analise-test-a99f7394fedc945b.json` | Test analysis: the source of the tables and figures in Chapter 5 |
+| `artifacts/manifest.json` | Questions in both languages, reference queries and data split |
+| `artifacts/runs-v2/*-val-*.jsonl` | Validation answers (275 questions × 5 strategies × 2 languages) |
+| `artifacts/runs-v2/*-test-*.jsonl` | Test answers (471 questions × 5 strategies × 2 languages) |
+| `artifacts/custo/` | Response time, measured one question at a time |
+| `artifacts/cache/rascunhos-v2.jsonl` | Draft queries used by structural reranking |
+| `artifacts/analise/analise-val-*.json` | Validation analysis |
+| `artifacts/congelamento.json` | Settings and analysis plan, frozen before the test was opened |
+| `artifacts/leakage_report.json` | Check that no test question leaked into the examples |
+| `artifacts/estratos_literais.json` | Which questions have translated values |
+| `SHA256SUMS.txt` | Checksums |
 
-Para refazer a análise do teste e as tabelas (os bancos do Spider ficam em `data/spider`):
+## Strategy names
+
+The records were saved with short codes and were not edited afterwards:
+
+| Code | Strategy |
+|---|---|
+| `C0` | No examples |
+| `C1` | Fixed examples |
+| `C2` | Question retrieval |
+| `C3` | Masked question retrieval |
+| `C4` | Structural reranking |
+
+## Code version
+
+The records name the revision `ff4abc8`. The commit messages of this repository were edited later, which changed the commit IDs but not the files: the same code is now commit `c3e456f` (both have the Git tree `3d5d760`).
+
+## Redo the analysis
+
+With the Spider databases in `data/spider`:
 
 ```bash
 python scripts/analise_local.py resultados/confirmatorio/artifacts data/spider test analise-test.json
-python scripts/tabelas_cap5.py resultados/confirmatorio/artifacts/analise/analise-val-a99f7394fedc945b.json analise-test.json <saida>
+python scripts/tabelas_cap5.py resultados/confirmatorio/artifacts/analise/analise-val-a99f7394fedc945b.json analise-test.json <output>
 ```
 
-## Origem dos dados e licença
+## Data license
 
-As perguntas em inglês, as consultas de referência e os bancos são do Spider 1.0
-(Yu et al., 2018); as perguntas em português brasileiro são da tradução de José e
-Cozman (2021), `Marchanjo/spider-pt`. Ambos são distribuídos sob CC BY-SA 4.0, e os
-arquivos desta pasta, que os reproduzem em parte, seguem a mesma licença.
+English questions, reference queries and databases come from Spider 1.0 (Yu et al., 2018). The Portuguese questions come from José and Cozman (2021), `Marchanjo/spider-pt`. Both are under CC BY-SA 4.0, and so are the files in this folder.

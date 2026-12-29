@@ -3,8 +3,8 @@
 # Pasta local no lugar do Drive: os dados sao baixados e conferidos por SHA, a particao e o
 # indice sao reconstruidos e conferidos contra o registro do teste antes de qualquer medicao.
 set -eu -o pipefail
-REV=ff4abc8ac8bfa6867b21c9148e37719854053507
-[ -d /content/TCC2/.git ] || git clone -q https://github.com/VitorEduardoLimaKenor/TCC2.git /content/TCC2
+REV=c3e456feee1ac28a3f572b9b317191a7fd514522  # mesmo codigo da revisao ff4abc8 citada nos registros
+[ -d /content/TCC2/.git ] || git clone -q https://github.com/VitorEduardoLimaKenor/rag-text-to-sql.git /content/TCC2
 cd /content/TCC2 && git fetch -q origin && git checkout -q --detach $REV
 echo "codigo: $(git rev-parse HEAD) $(git status --porcelain | wc -l) alteracoes"
 TCC_DRIVE=/content/tcc-local bash scripts/colab/preparar.sh
